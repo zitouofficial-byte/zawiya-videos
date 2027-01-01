@@ -1,0 +1,8 @@
+[curious] واش تخايلتي كل كذبة كتصغرك؟ <break time="0.5s" />
+[calm] ماما كتعيط: درتي الفروض؟ <break time="0.3s" />
+[proud] كتقول: آه! [surprised] وكتصغار. <break time="0.5s" />
+[calm] غسلتي سنانك؟ [proud] آه! [surprised] دابا الناموسية قد الجبل. <break time="0.5s" />
+[angry] شكون هرس البراد؟ [nervous] ماشي أنا! [scared] دابا نتا قد كاس ديال أتاي. <break time="0.5s" />
+[shouting] كتغوت: كذبت عليك! <break time="0.3s" />
+[sad] ولكن ماما ما كتسمعكش. <break time="0.5s" />
+[whispers] كتحل الباب، وكتقول: [curious] شكون خلا هاد اللعبة هنا؟
