@@ -28,7 +28,10 @@ def root(f, sc, zz, sq=1):
 root(1,1,0); root(48,1,0); root(51,1,0,.86); root(54,.86,.28,1.15); root(57,.55,.30,1.1); root(60,.46,.20); root(64,.45,0,1); root(65,.45,0,.80); root(68,.45,0,1.08); root(71,.45,0); 
 z.cam((.15,-4.6,1.75),(.3,0,1.45),33,1); z.cam((.25,-4.0,1.7),(.35,0,1.45),33,44); z.cam((.25,-4.0,1.5),(.35,0,1.25),33,54); z.cam((.15,-2.9,.5),(.32,0,.74),28,70); z.cam((.18,-2.3,.45),(.33,0,.74),28,96)
 os.makedirs(out, exist_ok=True)
+done = 0
 for f in range(a, END+1, step):
     p = f'{out}/{f:04d}.png'
     if os.path.exists(p): continue
+    if done >= int(os.environ.get('CHUNK', 0) or 10**9): break
+    done += 1
     s.frame_set(f); t = time.time(); z.render(p); print('FRAME', f, round(time.time()-t, 2), flush=True)

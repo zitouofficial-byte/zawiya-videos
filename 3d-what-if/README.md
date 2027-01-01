@@ -4,8 +4,9 @@
 
 - `scripts/zawi.py`: البطل، البيت، الألوان، الكاميرا
 - `scripts/look.py OUT faces` و `look.py OUT room`: صور الوجوه والبيت
-- `scripts/motion_test.py OUT 1 1`: تيست الحركة. إلا وقف الرندر، عاودو وكيكمل من فين وصل
-- `scripts/ball_test.py OUT 1 1`: تيست الكورة
+- `scripts/motion_test.py`: تيست الحركة (ستة وتسعين صورة)
+- `scripts/ball_test.py`: تيست الكورة
+- `scripts/render_all.py SCRIPT OUT عدد_الصور`: الرندر الكامل، مقسوم باش ما يطيحش Blender
 - `zawi_room.blend`: البطل والبيت واجدين
 - `script.txt`, `script_for_voice.txt`, `script_recording.md`: أول سكريبت
 - `ideas.md`, `STYLE.md`

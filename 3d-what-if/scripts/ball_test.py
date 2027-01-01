@@ -44,7 +44,10 @@ w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True
 w.node_tree.nodes['Background'].inputs[0].default_value = (.55,.62,.75,1); w.node_tree.nodes['Background'].inputs[1].default_value = .55
 bpy.ops.object.camera_add(location=(0, -9, 2.6), rotation=(math.radians(81), 0, 0)); s.camera = bpy.context.object; s.camera.data.lens = 38
 os.makedirs(out, exist_ok=True)
+done = 0
 for f in range(start, 121, step):
     p = f'{out}/{f:04d}.png'
     if os.path.exists(p): continue
+    if done >= int(os.environ.get('CHUNK', 0) or 10**9): break
+    done += 1
     s.frame_set(f); s.render.filepath = p; t = time.time(); bpy.ops.render.render(write_still=True); print('FRAME', f, round(time.time()-t, 2), flush=True)
