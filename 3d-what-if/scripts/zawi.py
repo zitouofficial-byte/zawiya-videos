@@ -126,6 +126,7 @@ def stroke(name, pts, w, mat, parent, off=.014):
 
 SKIN, HOOD, HOOD2, PANT, BELGHA, HAIR = '#E2A06E', '#1FA39A', '#F2E6CF', '#39407E', '#F7C531', '#2B1B2E'
 class Hero:
+    HIP = .61
     EXPR = {  # brow height, brow tilt(+ = worried), lid 0..1, pupil scale, mouth
         'happy':     (.02, 4, .0, 1.0, 'happy'),
         'surprised': (.10, 8, .0, .62, 'o'),
@@ -247,7 +248,7 @@ class Hero:
             for o in (s.arm[k], s.elbow[k], s.hand[k], s.leg[k], s.knee[k], s.foot[k]): s._k(o, 'rotation_euler', f)
         for n in ('chest', 'head'):
             x, y, z = g(n, (0, 0, 0)); o = getattr(s, n); o.rotation_euler = (R(x), R(y), R(z)); s._k(o, 'rotation_euler', f)
-        h = g('hips', (0, 0, 0)); s.hips.location = (h[0], h[1], .61+h[2]); s._k(s.hips, 'location', f)
+        h = g('hips', (0, 0, 0)); s.hips.location = (h[0], h[1], s.HIP+h[2]); s._k(s.hips, 'location', f)
 
 # ---------------------------------------------------------------- ROOM
 def arch(w, h, n=24):

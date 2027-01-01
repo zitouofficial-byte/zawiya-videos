@@ -9,7 +9,7 @@ command -v uv >/dev/null || { echo "uv is missing. Install it first: brew instal
 [ -d .venv ] || uv venv -q --python 3.13 .venv
 uv pip install -q --python .venv/bin/python bpy==5.3.1 imageio-ffmpeg
 FF=$(.venv/bin/python -c "import imageio_ffmpeg as i; print(i.get_ffmpeg_exe())")
-OUT="render/$NAME-${W}x$H"; mkdir -p "$OUT"
+OUT="render/$NAME-${HERO:-me}-${W}x$H"; mkdir -p "$OUT"
 echo "Rendering $N frames. Stop with Ctrl+C; run it again to continue."
 .venv/bin/python scripts/render_all.py "scripts/$NAME.py" "$OUT" "$N" "$W" "$H" 8
 if [ -n "$VOICE" ]; then

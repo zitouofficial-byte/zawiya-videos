@@ -3,6 +3,8 @@
 كلشي مصاوب بالكود، بلا ما تحل Blender. التثبيت: `pip install bpy==5.3.1` (Python 3.13)، وعلى لينكس بلا شاشة: `apt-get install libegl1 libgl1-mesa-dri`.
 
 - `scripts/zawi.py`: البطل، البيت، الألوان، الكاميرا
+- `scripts/me.py`: الشخصية ديالك (راس أبيض، هودي كريمي)، هي اللي خدامة دابا. `HERO=zawi` كترجع زاوي
+- `scripts/look_me.py OUT faces|turn|room`: الصور ديالها
 - `scripts/look.py OUT faces` و `look.py OUT room`: صور الوجوه والبيت
 - `scripts/motion_test.py`: تيست الحركة (ستة وتسعين صورة)
 - `scripts/ball_test.py`: تيست الكورة

@@ -3,7 +3,7 @@ import sys, os, time; sys.path.insert(0, os.path.dirname(os.path.abspath(__file_
 import bpy, math, zawi as z
 out, a, step = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); W, H, S = [int(x) for x in sys.argv[4:7]] if len(sys.argv) > 6 else (960, 540, 6)
 END = 96
-s = z.setup(W, H, S); s.render.fps = 24; z.room(); h = z.Hero(); h.root.location = (.35, -.2, .02)
+s = z.setup(W, H, S); s.render.fps = 24; z.room(); import me; h = z.Hero() if os.environ.get('HERO') == 'zawi' else me.Me(); h.root.location = (.35, -.2, .02)
 P, E = h.pose, h.expr
 rest = dict(armL=(8,16,0), elbowL=18, armR=(8,16,0), elbowR=18)
 # 1 listening to mum (off screen, his left)
@@ -26,7 +26,9 @@ def root(f, sc, zz, sq=1):
     h.root.scale = (sc/math.sqrt(sq), sc/math.sqrt(sq), sc*sq); h.root.location.z = .02+zz
     h.root.keyframe_insert('scale', frame=f); h.root.keyframe_insert('location', frame=f)
 root(1,1,0); root(48,1,0); root(51,1,0,.86); root(54,.86,.28,1.15); root(57,.55,.30,1.1); root(60,.46,.20); root(64,.45,0,1); root(65,.45,0,.80); root(68,.45,0,1.08); root(71,.45,0); 
-z.cam((.15,-4.6,1.75),(.3,0,1.45),33,1); z.cam((.25,-4.0,1.7),(.35,0,1.45),33,44); z.cam((.25,-4.0,1.5),(.35,0,1.25),33,54); z.cam((.15,-2.9,.5),(.32,0,.74),28,70); z.cam((.18,-2.3,.45),(.33,0,.74),28,96)
+z.cam((.15,-4.6,1.75),(.3,0,1.5),28,1); z.cam((.25,-4.0,1.7),(.35,0,1.58),28,44); z.cam((.25,-4.0,1.5),(.35,0,1.55),25,54); z.cam((.15,-2.9,.5),(.32,0,.74),28,70); z.cam((.18,-2.3,.45),(.33,0,.74),28,96)
+if hasattr(h, 'sway'):  # hair follows a little late, and flies up in the jump
+    for f, sd, fw in ((1,0,0),(13,-10,0),(20,6,0),(24,0,14),(29,0,-12),(34,0,12),(39,0,-8),(46,0,0),(52,0,16),(56,0,-26),(62,0,18),(67,0,-14),(72,0,6),(77,14,0),(82,0,0),(88,-16,0),(93,4,0),(96,0,0)): h.sway(f, sd, fw)
 os.makedirs(out, exist_ok=True)
 done = 0
 for f in range(a, END+1, step):
