@@ -83,7 +83,7 @@ def act(h, keys, t, exprs, look=(0, 0)):
     p = at(keys, t); q = at(keys, t-.1); br = math.sin(t*5.2)
     p['chest'] = (p['chest'][0]+1.2*br, p['chest'][1]+.8*math.sin(t*2.3), p['chest'][2]); p['head'] = (p['head'][0]-.8*br, p['head'][1]+1.1*math.sin(t*2.9), p['head'][2]); h.pose(**p)
     e = [x for x in exprs if x[0] <= t][-1] if exprs[0][0] <= t else exprs[0]; lk = e[2] if len(e) > 2 else look
-    h.expr('closed' if (t % 2.7) < .09 and e[1] in ('neutral', 'happy', 'proud') else e[1], look=lk)
+    h.expr('closed' if ((t+1.2) % 2.7) < .09 and e[1] in ('neutral', 'happy', 'proud') else e[1], look=lk)
     if h is not MUM: h.sway(side=max(-28, min(28, (q['head'][1]-p['head'][1])*1.6+(q['head'][2]-p['head'][2])*.9)), fwd=max(-28, min(28, (q['head'][0]-p['head'][0])*1.8)))
 def put(h, x, y, zz=0, sc=1, turn=0, sq=1): h.root.location = (x, y, zz+.005); h.root.rotation_euler = (0, 0, R(turn)); h.root.scale = (sc/math.sqrt(sq), sc/math.sqrt(sq), sc*sq)
 def pop(t, t0, a, b):
@@ -138,18 +138,18 @@ def s11(t):
 def s12(t):
     show('hero','tray'); put(HERO, -.13, -1.3, .052, .11, 12); act(HERO, [(17.4,dict(head=(0,0,40))),(17.9,{**OPEN,'head':(-6,0,46)}),(18.5,dict(armL=(20,118,0),elbowL=6,head=(-4,-6,34)))], t, [(17.4,'neutral',(.6,.2)),(17.8,'surprised',(.7,.2)),(18.8,'scared',(0,0))]); dolly(t,17.4,19.4,((.03,-2.5,.34),(.03,-1.3,.21),48),((.03,-2.25,.28),(.03,-1.3,.21),48))
 def s13(t):
-    show('hero','tray'); b = abs(math.sin((t-20.75)*12))*.03 if 20.75 < t < 21.45 else 0; put(HERO, -.13, -1.3, .052+b, .11, 0); act(HERO, [(19.4,{}),(19.85,CUP),(20.7,{**CUP,'chest':(8,0,0)}),(20.85,{**CUP,'chest':(-8,0,0),'head':(-14,0,0)}),(21.5,dict(armL=(20,60,0),armR=(20,60,0)))], t, [(19.4,'scared'),(19.9,'happy' if flap(t,19.9,21.4) else 'o' if 0 else 'surprised'),(21.45,'sad')]); dolly(t,19.4,21.7,((-.08,-1.98,.33),(-.1,-1.3,.27),44),((-.1,-1.88,.3),(-.11,-1.3,.27),44))
+    show('hero','tray'); b = abs(math.sin((t-20.75)*12))*.03 if 20.75 < t < 21.45 else 0; put(HERO, -.13, -1.3, .052+b, .11, 0); act(HERO, [(19.4,{}),(19.85,CUP),(20.7,{**CUP,'chest':(8,0,0)}),(20.85,{**CUP,'chest':(-8,0,0),'head':(-14,0,0)}),(21.55,dict(armL=(12,20,0),armR=(12,20,0),head=(12,0,0)))], t, [(19.4,'scared'),(19.9,'happy' if flap(t,19.9,21.4) else 'o' if 0 else 'surprised'),(21.45,'sad')]); dolly(t,19.4,21.7,((-.08,-1.98,.33),(-.1,-1.3,.27),44),((-.1,-1.88,.3),(-.11,-1.3,.27),44))
 def s14(t):
-    show('hero','door'); HINGE[0].rotation_euler.z = 0; b = abs(math.sin((t-21.7)*9))*.05 if t < 23.2 else 0; put(HERO, 2.0, -1.45, b, .11, 62); act(HERO, [(21.7,{**WAVE(t),**WAVE(t+.1,'R')}),(23.0,{**WAVE(t),**WAVE(t+.1,'R')}),(23.4,dict(head=(20,0,-30),chest=(10,0,0)))], t, [(21.7,'surprised'),(23.2,'sad',(-.5,-.5))]); dolly(t,21.7,24.2,((.3,-2.1,.75),(3.1,-1.4,1.1),21),((1.05,-1.85,.3),(3.1,-1.42,.6),21))
+    show('hero','door'); HINGE[0].rotation_euler.z = 0; b = abs(math.sin((t-21.7)*9))*.05 if t < 23.2 else 0; put(HERO, 2.0, -1.45, b, .11, 62); act(HERO, [(21.7,{**WAVE(t),**WAVE(t+.1,'R')}),(23.0,{**WAVE(t),**WAVE(t+.1,'R')}),(23.4,dict(head=(20,0,-30),chest=(10,0,0)))], t, [(21.7,'surprised'),(23.2,'sad',(-.5,-.5))]); dolly(t,21.7,24.2,((.3,-2.1,.75),(3.1,-1.4,.9),21),((.95,-1.88,.34),(3.1,-1.42,.42),21))
 def s15(t):
-    show('hero','door','mum'); HINGE[0].rotation_euler.z = R(-112*ease((t-24.55)/.6)); CM.hide_render = t < 24.6
-    put(HERO, 1.75, -1.72, 0, .13, 105); act(HERO, [(24.2,{}),(24.8,dict(armL=(10,110,0),armR=(10,110,0),chest=(-12,0,0),head=(-20,0,0)))], t, [(24.2,'surprised')]); put(MUM, 2.9-.35*ease((t-25.0)/.7), -1.5, turn=-88); wk = math.sin((t-25)*9) if 25 < t < 25.7 else 0
+    show('hero','door','mum'); HINGE[0].rotation_euler.z = R(-112*ease((t-24.55)/.6)); CM.hide_render = t < 24.85  # the swinging door reveals her
+    put(HERO, 1.75, -1.72, 0, .13, 105); act(HERO, [(24.2,{}),(24.8,dict(armL=(10,110,0),armR=(10,110,0),chest=(-12,0,0),head=(-20,0,0)))], t, [(24.2,'surprised')]); put(MUM, 3.0-.45*ease((t-24.95)/.7), -1.5, turn=-88); wk = math.sin((t-24.8)*9) if 24.8 < t < 25.65 else 0
     act(MUM, [(24.2,dict(armR=(20,20,0))),(25.3,dict(legL=(14*wk,3),legR=(-14*wk,3))),(25.8,dict(head=(20,0,0),armL=(40,30,0),elbowL=80))], t, [(24.2,'happy' if flap(t,25.85,26.4) else 'neutral'),(25.5,'happy' if flap(t,25.85,26.4) else 'surprised',(0,-.7))]); dolly(t,24.2,26.5,((.45,-2.05,.25),(3.1,-1.42,1.25),18),((.38,-2.07,.22),(3.1,-1.42,1.42),17))
 def s16(t):
     show('hero','mum','door'); HINGE[0].rotation_euler.z = R(-112); put(MUM, 2.3, -1.45, turn=-58); g = dict(armL=(0,18,0), armR=(68,8,0), elbowR=62, head=(8,6*math.sin((t-26.5)*4),-10)); act(MUM, [(26.5,g)], t, [(26.5,'happy' if flap(t,26.75,27.85) else 'neutral',(-.3,-.3))])
     bpy.context.view_layer.update(); p = MUM.hand['R'].matrix_world @ Vector((0,-.02,-.17)); put(HERO, p.x, p.y, p.z-.165, .15, -20); act(HERO, [(26.5,dict(armL=(0,38,0),armR=(0,38,0),elbowL=0,elbowR=0,legL=(0,8),legR=(0,8)))], 27, [(0,'scared')]); HERO.root.rotation_euler.y = R(9*math.sin((t-26.5)*7)); dolly(t,26.5,28.2,((.35,-4.1,2.1),(2.0,-1.7,1.93),44),((.5,-3.8,2.1),(1.98,-1.7,1.95),46))
 def s17(t):
-    show('hero'); x = -2.45+.02; put(HERO, x, 2.1, 1.335, .15, 0); act(HERO, [(28.2,dict(armL=(0,38,0),armR=(0,38,0),elbowL=0,elbowR=0))], 27 if t < 29.3 else t, [(0,'scared',(0,0) if t < 28.9 else (-.8,0) if t < 29.2 else (.8,0) if t < 29.5 else (0,0))]); 
+    show('hero'); x = -2.45+.02; d = t-28.2; put(HERO, x, 2.1, 1.335+.14*max(0,1-(d/.1)**2), .15, 0, 1-.2*math.exp(-max(0,d-.1)*9)*math.cos(max(0,d-.1)*26) if d > .1 else 1.08); act(HERO, [(28.2,dict(armL=(0,38,0),armR=(0,38,0),elbowL=0,elbowR=0))], 27 if t < 29.3 else t, [(0,'scared',(0,0) if t < 28.9 else (-.8,0) if t < 29.2 else (.8,0) if t < 29.5 else (0,0))]); 
     if 29.55 < t < 29.66: HERO.expr('closed')
     elif t >= 29.66: HERO.expr('smirk' if 0 else 'sad')
     dolly(t,28.2,30,((-2.35,-.1,1.62),(-2.43,2.2,1.56),48),((-2.38,.55,1.58),(-2.43,2.2,1.54),52))

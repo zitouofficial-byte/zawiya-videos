@@ -19,3 +19,5 @@
 
 خاص ماك بـ Apple Silicon (M1 ولا جديد). `brew install uv`، ومن بعد `./mac.sh motion_test 96 24 1280 720`.
 إلا تبدل السكريبت ديال المشهد، مسح الدوسي ديالو من `render/` قبل ما تعاود.
+
+الفيديو الأول، الحجم الكامل: `./mac.sh kedba 900 30 1920 1080 ~/Downloads/voice.m4a`

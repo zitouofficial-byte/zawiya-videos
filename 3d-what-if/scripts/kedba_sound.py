@@ -22,7 +22,7 @@ for t, f, g in ((13.92,2100,.55),(14.0,2750,.4),(14.11,1750,.35),(14.27,3100,.22
 put(17.95, clink(3000), .22)
 for t in (20.77, 21.03, 21.29): put(t, thud(150), .18)
 put(24.55, creak(), .5)
-for t in (25.1, 25.42, 25.72): put(t, thud(70), .55)
+for t in (25.0, 25.3, 25.6): put(t, thud(70), .55)
 put(26.5, sweep(300, 700, .22), .22); put(28.28, thud(130), .5)
 for t in (28.9, 29.2, 29.56): put(t, tick(), .3)
 act = np.abs(V) > .03; rms = np.sqrt((V[act]**2).mean()); V *= .16/rms           # steady voice level
