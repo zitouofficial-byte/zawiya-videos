@@ -10,7 +10,7 @@
 - `scripts/ball_test.py`: تيست الكورة
 - `scripts/render_all.py SCRIPT OUT عدد_الصور`: الرندر الكامل، مقسوم باش ما يطيحش Blender
 - `zawi_room.blend`: البطل والبيت واجدين
-- `script.txt`, `script_for_voice.txt`, `script_recording.md`: أول سكريبت
+- `01-kedba/`: أول فيديو: الصوت، السكريبت، لائحة اللقطات
 - `ideas.md`, `STYLE.md`
 
 الخطوة الجاية: ملف الصوت، ومن بعد صورة لكل لقطة قبل الرندر الكامل.
