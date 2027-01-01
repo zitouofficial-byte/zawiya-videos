@@ -2,7 +2,7 @@
 usage: render_all.py SCRIPT OUTDIR NFRAMES [extra args for SCRIPT]"""
 import os, subprocess, sys, threading
 script, out, n, extra = sys.argv[1], sys.argv[2], int(sys.argv[3]), sys.argv[4:]
-JOBS = 2; env = dict(os.environ, CHUNK='12'); missing = lambda i: [f for f in range(i, n+1, JOBS) if not os.path.exists(f'{out}/{f:04d}.png')]
+JOBS = int(os.environ.get('JOBS', 2)); env = dict(os.environ, CHUNK='12'); missing = lambda i: [f for f in range(i, n+1, JOBS) if not os.path.exists(f'{out}/{f:04d}.png')]
 def work(i):
     stuck = 0
     while (m := missing(i)) and stuck < 3:
