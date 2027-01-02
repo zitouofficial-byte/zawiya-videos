@@ -5,7 +5,8 @@
 set -euo pipefail
 REC=${1:?"give the path of your recording"}; [ -f "$REC" ] || { echo "Recording not found: $REC"; exit 1; }; REC=$(cd "$(dirname "$REC")" && pwd)/$(basename "$REC")
 cd "$(dirname "$0")"; S=${2:-02-ghedda}; CH=${3:-all}; D=render/voice; mkdir -p "$D/m" "$D/voc"
-command -v uv >/dev/null || { echo "uv is missing. Install it first: brew install uv"; exit 1; }
+export PATH="$HOME/.local/bin:$PATH"
+command -v uv >/dev/null || { echo "Installing uv (the Python installer)"; curl -LsSf https://astral.sh/uv/install.sh | sh; }
 [ -d .venv-voice ] || uv venv -q --python 3.11 .venv-voice
 uv pip install -q --python .venv-voice/bin/python torch==2.8.0 torchaudio==2.8.0 habibi-tts imageio-ffmpeg
 PY=.venv-voice/bin/python; FF=$($PY -c "import imageio_ffmpeg as i; print(i.get_ffmpeg_exe())"); H=https://huggingface.co
