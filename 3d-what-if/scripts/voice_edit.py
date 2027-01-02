@@ -25,7 +25,7 @@ for l in L:
         if re.match(r'تك[،.]', l['text']): o['ticks'].append(round(t+.1, 3)); sil(TICK)
         x, y = sound(*piece[l['n']]); x = max(0, x); w = a[int(x*sr):int(y*sr)].copy(); f = int(.008*sr); w[:f] *= np.linspace(0, 1, f); w[-f:] *= np.linspace(1, 0, f)
         o['start'] = round(t, 3); R.append(w); t += len(w)/sr; o['end'] = round(t, 3)
-        if l['text'].endswith('تك.'): sil(.1); o['ticks'].append(round(t, 3)); sil(.35)
+        if re.search(r'(?<!\w)تك\.$', l['text']): sil(.1); o['ticks'].append(round(t, 3)); sil(.35)
     sil(SEC[l['pause']]); T.append(o)
 sf.write(out, np.concatenate(R), sr); json.dump(T, open(tj, 'w', encoding='utf8'), ensure_ascii=False, indent=0)
 short = [(l['n'], round(l['end']-l['start'], 2), l['text']) for l in T if not tick(l['text']) and l['end']-l['start'] < .05*len(l['text'])*.55]

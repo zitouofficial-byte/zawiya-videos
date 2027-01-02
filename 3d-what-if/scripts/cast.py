@@ -58,16 +58,24 @@ class P(me.Me):
     def bald(s):
         for o in list(s.tuft.children): bpy.data.objects.remove(o)
 INK, GREY, SNOW = '#2A2230', '#8B8490', '#C9C5D6'
-HEIGHT = {12: .80, 15: .88, 18: .95}
+HEIGHT = {12: .80, 13: .825, 14: .85, 15: .88, 16: .90, 17: .92, 18: .95, 19: .97, 20: .98, 21: .99}
 def hero(age):
     hc = INK if age < 38 else GREY if age < 58 else SNOW
-    h = P(HEIGHT.get(age) or (.80 if age < 15 else .88 if age < 18 else .95 if age < 20 else 1 if age < 60 else .95), hair=hc, brows=(hc, 1.0 if age < 50 else 1.7) if age >= 25 else None, bend=0 if age < 45 else 6 if age < 58 else 20)
+    h = P(HEIGHT.get(age) or (1 if age < 60 else .95), hair=hc, brows=(hc, 1.0 if age < 50 else 1.7) if age >= 25 else None, bend=0 if age < 45 else 6 if age < 58 else 20)
+    if age > 12: short_trousers(h)
     if 14 <= age < 20: fuzz(h)
     if age >= 25: beard(h, hc, .04 if age < 40 else .12 if age < 58 else .34); moustache(h, hc, .15 if age < 58 else .19)
     if age >= 48: wrinkles(h, 1 if age < 58 else 2)
     return h
 def nologo(h):
     for o in [o for o in h.chest.children if o.name.split('.')[0] == 'logo']: bpy.data.objects.remove(o)
+def short_trousers(h, up=.13):
+    """He grew, the trousers did not: bare ankles."""
+    for K in h.knee.values():
+        for o in [o for o in K.children if o.name.split('.')[0] in ('cuffp', 'shin')]:
+            if o.name.split('.')[0] == 'cuffp': o.location.z = up
+            else: o.scale.z = .66
+        z.COL = h.col; z.capsule('ankle', .07, .066, .33, T(me.WHITE), parent=K, line=.016)
 def skirt(h, c, line=.02): return lathe('skirt', [(.05,-.86),(.43,-.86),(.42,-.8),(.35,-.3),(.3,0),(.05,.03)], T(c), sy=.8, parent=h.hips, line=line)
 def slippers(h, c):
     for F in h.foot.values():
