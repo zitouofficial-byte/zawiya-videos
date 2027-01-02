@@ -2,3 +2,4 @@ __pycache__/
 .venv/
 render/
 01-kedba/voice.m4a
+.venv-voice/
