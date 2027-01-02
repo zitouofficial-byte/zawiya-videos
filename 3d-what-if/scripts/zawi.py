@@ -9,6 +9,17 @@ def hexc(h):
     v = [int(h[i:i+2], 16)/255 for i in (1, 3, 5)]
     return tuple(c/12.92 if c <= .04045 else ((c+.055)/1.055)**2.4 for c in v)
 
+def mood_node(nt):
+    """One colour shared by every material: mood() changes it to turn day into evening or night."""
+    g = bpy.data.node_groups.get('mood')
+    if not g:
+        g = bpy.data.node_groups.new('mood', 'ShaderNodeTree'); g.interface.new_socket('c', in_out='OUTPUT', socket_type='NodeSocketColor')
+        v = g.nodes.new('ShaderNodeRGB'); v.name = 'tint'; v.outputs[0].default_value = (1, 1, 1, 1); g.links.new(v.outputs[0], g.nodes.new('NodeGroupOutput').inputs[0])
+    n = nt.nodes.new('ShaderNodeGroup'); n.node_tree = g; m = nt.nodes.new('ShaderNodeVectorMath'); m.operation = 'MULTIPLY'; nt.links.new(n.outputs[0], m.inputs[1]); return m
+def mood(c=(1, 1, 1)):
+    g = bpy.data.node_groups.get('mood')
+    if g: g.nodes['tint'].outputs[0].default_value = (*c, 1)
+
 def toon(h):
     """Two-step cartoon shading: lit colour / purple-ish shadow colour."""
     if h in MATS: return MATS[h]
@@ -20,7 +31,7 @@ def toon(h):
     e[0].position = .40; e[1].position = .46
     e[0].color = (c[0]*.50, c[1]*.44, c[2]*.66, 1); e[1].color = (*c, 1)
     em = N('ShaderNodeEmission'); o = N('ShaderNodeOutputMaterial')
-    L(d.outputs[0], s.inputs[0]); L(s.outputs[0], r.inputs[0]); L(r.outputs[0], em.inputs[0]); L(em.outputs[0], o.inputs[0])
+    L(d.outputs[0], s.inputs[0]); L(s.outputs[0], r.inputs[0]); mx = mood_node(nt); L(r.outputs[0], mx.inputs[0]); L(mx.outputs[0], em.inputs[0]); L(em.outputs[0], o.inputs[0])
     MATS[h] = m; return m
 
 def flat(h, k=1, name='flat'):
@@ -28,6 +39,7 @@ def flat(h, k=1, name='flat'):
     if key in MATS: return MATS[key]
     m = bpy.data.materials.new(key); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear()
     em = nt.nodes.new('ShaderNodeEmission'); em.inputs[0].default_value = (*hexc(h), 1); em.inputs[1].default_value = k
+    if name == 'flat': mx = mood_node(nt); mx.inputs[0].default_value = hexc(h); nt.links.new(mx.outputs[0], em.inputs[0])  # any other name (e.g. 'glow') stays bright at night
     o = nt.nodes.new('ShaderNodeOutputMaterial'); nt.links.new(em.outputs[0], o.inputs[0]); MATS[key] = m; return m
 
 def ink():
