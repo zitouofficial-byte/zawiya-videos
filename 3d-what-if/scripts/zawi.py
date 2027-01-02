@@ -382,6 +382,8 @@ def setup(w=1280, h=720, samples=8):
     s.render.resolution_x, s.render.resolution_y = w, h; s.render.fps = 30; s.view_settings.view_transform = 'Standard'
     s.render.use_persistent_data = True
     wd = bpy.data.worlds.new('w'); s.world = wd; wd.use_nodes = True; b = wd.node_tree.nodes['Background']; b.inputs[0].default_value = (1,1,1,1); b.inputs[1].default_value = .22
+    nt = wd.node_tree; lp = nt.nodes.new('ShaderNodeLightPath'); sky = nt.nodes.new('ShaderNodeBackground'); mx = nt.nodes.new('ShaderNodeMixShader')  # above the walls the camera sees a ceiling colour, not grey
+    sky.inputs[0].default_value = (*hexc('#7A4A52')[:3], 1); nt.links.new(lp.outputs['Is Camera Ray'], mx.inputs[0]); nt.links.new(b.outputs[0], mx.inputs[1]); nt.links.new(sky.outputs[0], mx.inputs[2]); nt.links.new(mx.outputs[0], nt.nodes['World Output'].inputs[0])
     l = bpy.data.lights.new('sun', 'SUN'); l.energy = 2.6; l.angle = R(2); o = bpy.data.objects.new('sun', l); s.collection.objects.link(o); o.rotation_euler = (R(50), R(-20), 0)
     c = bpy.data.cameras.new('cam'); o = bpy.data.objects.new('cam', c); s.collection.objects.link(o); s.camera = o
     return s
